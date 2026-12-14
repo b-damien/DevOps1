@@ -3,11 +3,11 @@ resource "aws_security_group" "web_sg" {
     description = "Autorise SSH et HTTP"
 
     ingress {
-        description = "SSH"
+        description = "SSH depuis mon ip uniquement"
         from_port = 22
         to_port = 22
         protocol = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
+        cidr_blocks = [var.ssh_allowed_cidr]
     }
 
     ingress {
